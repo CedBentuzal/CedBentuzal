@@ -2,7 +2,7 @@ name: Update activity stats
 
 on:
   schedule:
-    - cron: '7 * * * *'   # every hour (GitHub may start it late)   # every 6 hours
+    - cron: '7 * * * *'   # every hour (GitHub may start it late)
   workflow_dispatch:          # lets you run it by hand from the Actions tab
 
 permissions:
