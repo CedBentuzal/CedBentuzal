@@ -21,12 +21,12 @@
     @keyframes show0 { 0%, 27% { opacity: 1; } 31%, 96% { opacity: 0; } 100% { opacity: 1; } }
     @keyframes show1 { 0%, 29% { opacity: 0; } 33%, 60% { opacity: 1; } 64%, 100% { opacity: 0; } }
     @keyframes show2 { 0%, 62% { opacity: 0; } 66%, 93% { opacity: 1; } 97%, 100% { opacity: 0; } }
-    @keyframes bar0 { 0%, 26.7% { transform: scaleY(0.389); } 33.3%, 60% { transform: scaleY(0.361); } 66.7%, 93.3% { transform: scaleY(0.222); } 100% { transform: scaleY(0.389); } }
-    @keyframes val0 { 0%, 26.7% { transform: translateY(-68.3px); } 33.3%, 60% { transform: translateY(-64.2px); } 66.7%, 93.3% { transform: translateY(-43.3px); } 100% { transform: translateY(-68.3px); } }
-    @keyframes bar1 { 0%, 26.7% { transform: scaleY(0.111); } 33.3%, 60% { transform: scaleY(0.139); } 66.7%, 93.3% { transform: scaleY(0.083); } 100% { transform: scaleY(0.111); } }
-    @keyframes val1 { 0%, 26.7% { transform: translateY(-26.6px); } 33.3%, 60% { transform: translateY(-30.9px); } 66.7%, 93.3% { transform: translateY(-22.5px); } 100% { transform: translateY(-26.6px); } }
-    @keyframes bar2 { 0%, 26.7% { transform: scaleY(0.167); } 33.3%, 60% { transform: scaleY(1.000); } 66.7%, 93.3% { transform: scaleY(0.833); } 100% { transform: scaleY(0.167); } }
-    @keyframes val2 { 0%, 26.7% { transform: translateY(-35.0px); } 33.3%, 60% { transform: translateY(-160.0px); } 66.7%, 93.3% { transform: translateY(-134.9px); } 100% { transform: translateY(-35.0px); } }
+    @keyframes bar0 { 0%, 26.7% { transform: scaleY(0.361); } 33.3%, 60% { transform: scaleY(0.250); } 66.7%, 93.3% { transform: scaleY(0.030); } 100% { transform: scaleY(0.361); } }
+    @keyframes val0 { 0%, 26.7% { transform: translateY(-64.2px); } 33.3%, 60% { transform: translateY(-47.5px); } 66.7%, 93.3% { transform: translateY(-14.5px); } 100% { transform: translateY(-64.2px); } }
+    @keyframes bar1 { 0%, 26.7% { transform: scaleY(0.139); } 33.3%, 60% { transform: scaleY(0.083); } 66.7%, 93.3% { transform: scaleY(0.030); } 100% { transform: scaleY(0.139); } }
+    @keyframes val1 { 0%, 26.7% { transform: translateY(-30.9px); } 33.3%, 60% { transform: translateY(-22.5px); } 66.7%, 93.3% { transform: translateY(-14.5px); } 100% { transform: translateY(-30.9px); } }
+    @keyframes bar2 { 0%, 26.7% { transform: scaleY(1.000); } 33.3%, 60% { transform: scaleY(0.833); } 66.7%, 93.3% { transform: scaleY(0.030); } 100% { transform: scaleY(1.000); } }
+    @keyframes val2 { 0%, 26.7% { transform: translateY(-160.0px); } 33.3%, 60% { transform: translateY(-134.9px); } 66.7%, 93.3% { transform: translateY(-14.5px); } 100% { transform: translateY(-160.0px); } }
     @keyframes bar3 { 0%, 26.7% { transform: scaleY(0.030); } 33.3%, 60% { transform: scaleY(0.030); } 66.7%, 93.3% { transform: scaleY(0.030); } 100% { transform: scaleY(0.030); } }
     @keyframes val3 { 0%, 26.7% { transform: translateY(-14.5px); } 33.3%, 60% { transform: translateY(-14.5px); } 66.7%, 93.3% { transform: translateY(-14.5px); } 100% { transform: translateY(-14.5px); } }
     @media (prefers-reduced-motion: reduce) { .bar, .ride, .show0, .show1, .show2 { animation: none; } .show0, .show1 { opacity: 0; } }
@@ -35,16 +35,16 @@
   <line x1="50" y1="60" x2="50" y2="250" class="grid"/><line x1="97" y1="60" x2="97" y2="250" class="grid"/><line x1="144" y1="60" x2="144" y2="250" class="grid"/><line x1="191" y1="60" x2="191" y2="250" class="grid"/><line x1="238" y1="60" x2="238" y2="250" class="grid"/><line x1="285" y1="60" x2="285" y2="250" class="grid"/><line x1="332" y1="60" x2="332" y2="250" class="grid"/><line x1="379" y1="60" x2="379" y2="250" class="grid"/><line x1="426" y1="60" x2="426" y2="250" class="grid"/><line x1="473" y1="60" x2="473" y2="250" class="grid"/><line x1="520" y1="60" x2="520" y2="250" class="grid"/><line x1="567" y1="60" x2="567" y2="250" class="grid"/><line x1="614" y1="60" x2="614" y2="250" class="grid"/><line x1="661" y1="60" x2="661" y2="250" class="grid"/><line x1="708" y1="60" x2="708" y2="250" class="grid"/><line x1="755" y1="60" x2="755" y2="250" class="grid"/><line x1="802" y1="60" x2="802" y2="250" class="grid"/>
   <line x1="40" y1="250" x2="810" y2="250" stroke="#0b3b66" stroke-opacity="0.3"/>
   <text class="title" x="40" y="44">ACTIVITY</text>
-  <text class="day show0" x="810" y="44" text-anchor="end">2 DAYS AGO <tspan class="date">· Dec 21</tspan></text><text class="day show1" x="810" y="44" text-anchor="end">YESTERDAY <tspan class="date">· Dec 22</tspan></text><text class="day show2" x="810" y="44" text-anchor="end">TODAY <tspan class="date">· Dec 23</tspan></text>
+  <text class="day show0" x="810" y="44" text-anchor="end">2 DAYS AGO <tspan class="date">· Dec 22</tspan></text><text class="day show1" x="810" y="44" text-anchor="end">YESTERDAY <tspan class="date">· Dec 23</tspan></text><text class="day show2" x="810" y="44" text-anchor="end">TODAY <tspan class="date">· Dec 24</tspan></text>
   
     <rect class="bar" style="animation-name:bar0" x="100" y="100" width="110" height="150" rx="8" fill="url(#grad)"/>
-    <g class="ride" style="animation-name:val0"><text class="value show0" x="155" y="250" text-anchor="middle">14</text><text class="value show1" x="155" y="250" text-anchor="middle">13</text><text class="value show2" x="155" y="250" text-anchor="middle">8</text></g>
+    <g class="ride" style="animation-name:val0"><text class="value show0" x="155" y="250" text-anchor="middle">13</text><text class="value show1" x="155" y="250" text-anchor="middle">9</text><text class="value show2" x="155" y="250" text-anchor="middle">1</text></g>
     <text class="label" x="155" y="276" text-anchor="middle">Commits</text>
     <rect class="bar" style="animation-name:bar1" x="280" y="100" width="110" height="150" rx="8" fill="url(#grad)"/>
-    <g class="ride" style="animation-name:val1"><text class="value show0" x="335" y="250" text-anchor="middle">4</text><text class="value show1" x="335" y="250" text-anchor="middle">5</text><text class="value show2" x="335" y="250" text-anchor="middle">3</text></g>
+    <g class="ride" style="animation-name:val1"><text class="value show0" x="335" y="250" text-anchor="middle">5</text><text class="value show1" x="335" y="250" text-anchor="middle">3</text><text class="value show2" x="335" y="250" text-anchor="middle">0</text></g>
     <text class="label" x="335" y="276" text-anchor="middle">Pull requests</text>
     <rect class="bar" style="animation-name:bar2" x="460" y="100" width="110" height="150" rx="8" fill="url(#grad)"/>
-    <g class="ride" style="animation-name:val2"><text class="value show0" x="515" y="250" text-anchor="middle">6</text><text class="value show1" x="515" y="250" text-anchor="middle">36</text><text class="value show2" x="515" y="250" text-anchor="middle">30</text></g>
+    <g class="ride" style="animation-name:val2"><text class="value show0" x="515" y="250" text-anchor="middle">36</text><text class="value show1" x="515" y="250" text-anchor="middle">30</text><text class="value show2" x="515" y="250" text-anchor="middle">0</text></g>
     <text class="label" x="515" y="276" text-anchor="middle">Issues</text>
     <rect class="bar" style="animation-name:bar3" x="640" y="100" width="110" height="150" rx="8" fill="url(#grad)"/>
     <g class="ride" style="animation-name:val3"><text class="value show0" x="695" y="250" text-anchor="middle">0</text><text class="value show1" x="695" y="250" text-anchor="middle">0</text><text class="value show2" x="695" y="250" text-anchor="middle">0</text></g>
