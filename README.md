@@ -13,10 +13,4 @@
   <a href="https://cdbn-portfolio.web.app/">Portfolio</a>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
-  <img src="assets/stats.svg" width="100%" alt="My GitHub activity: 2 days ago, yesterday and today">
-</picture>
-
 </div>

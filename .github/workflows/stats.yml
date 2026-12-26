@@ -1,8 +1,10 @@
 name: Update activity stats
 
 on:
-  schedule:
-    - cron: '7 * * * *'   # every hour (GitHub may start it late)
+  # schedule turned off: the radar card isn't on the profile right now.
+  # To bring it back, add the <picture> for assets/stats.svg to README.md and uncomment:
+  # schedule:
+  #   - cron: '7 * * * *'   # every hour (GitHub may start it late)
   workflow_dispatch:          # lets you run it by hand from the Actions tab
 
 permissions:
