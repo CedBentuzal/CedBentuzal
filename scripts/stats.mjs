@@ -1,5 +1,5 @@
 // Builds assets/stats.svg: my GitHub activity for 2 days ago, yesterday and today.
-// The bars smoothly change from one day's numbers to the next every 5 seconds, and loop.
+// A radar shape morphs from one day's numbers to the next every 5 seconds, and loops.
 // Run by .github/workflows/stats.yml (node scripts/stats.mjs). Needs Node 18+ (built-in fetch).
 
 import { writeFileSync } from 'node:fs';
@@ -9,15 +9,16 @@ const TOKEN = process.env.GH_TOKEN;
 const UTC_OFFSET_HOURS = 8; // Philippines time
 // one card per GitHub theme
 const THEMES = {
-  'assets/stats.svg': { panel: '#0f1926', title: '#d4ecff', day: '#5fb8ff', muted: '#93a9bf', value: '#ffffff', grid: '#ffffff', gridOpacity: 0.08, axisOpacity: 0.25 },
-  'assets/stats-light.svg': { panel: '#eaf5ff', title: '#0b3b66', day: '#1d7fd0', muted: '#4f6b85', value: '#0b3b66', grid: '#0b3b66', gridOpacity: 0.1, axisOpacity: 0.3 },
+  'assets/stats.svg': { panel: '#060f1a', title: '#d4ecff', accent: '#3fb6ff', muted: '#7f99b3', value: '#ffffff', line: '#9fd4ff' },
+  'assets/stats-light.svg': { panel: '#eef6ff', title: '#0b3b66', accent: '#0f74c9', muted: '#4f6b85', value: '#0b3b66', line: '#0b4f8f' },
 };
 
+// order = radar axes: top, right, bottom, left
 const METRICS = [
-  { key: 'totalCommitContributions', label: 'Commits' },
-  { key: 'totalPullRequestContributions', label: 'Pull requests' },
-  { key: 'totalIssueContributions', label: 'Issues' },
-  { key: 'totalPullRequestReviewContributions', label: 'Code reviews' },
+  { key: 'totalCommitContributions', label: 'Commits', code: 'CMT' },
+  { key: 'totalPullRequestContributions', label: 'Pull requests', code: 'PR' },
+  { key: 'totalIssueContributions', label: 'Issues', code: 'ISS' },
+  { key: 'totalPullRequestReviewContributions', label: 'Code reviews', code: 'REV' },
 ];
 
 // Start and end of a Philippine day, as UTC times (what the API expects)
@@ -47,70 +48,85 @@ async function fetchDay(daysAgo) {
   return { label, counts: json.data.user.contributionsCollection };
 }
 
+// Radar card: a 4-axis shape that morphs between the 3 days (SMIL, works inside <img>),
+// a spinning radar beam, and the numbers listed on the right. 15s loop: hold 4s, morph 1s.
 function buildSvg(days, t) {
   const names = ['2 DAYS AGO', 'YESTERDAY', 'TODAY'];
+  const MONO = "'JetBrains Mono','Cascadia Code',Consolas,'Courier New',monospace";
   const max = Math.max(1, ...days.flatMap((d) => METRICS.map((m) => d.counts[m.key])));
-  const chartBottom = 250;
-  const barMaxHeight = 150;
-  const barWidth = 110;
-  const gap = 70;
-  const firstX = 425 - (METRICS.length * barWidth + (METRICS.length - 1) * gap) / 2;
-  // each day is held for 4 seconds, then the bars move to the next day in 1 second (15s loop)
-  const scale = (v) => Math.max(0.03, v / max).toFixed(3);
+  const cx = 240, cy = 172, R = 86;
+  const dirs = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+  const SMIL = 'dur="15s" repeatCount="indefinite" keyTimes="0;0.267;0.333;0.6;0.667;0.933;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1"';
+  const loop = ([a, b, c]) => `${a};${a};${b};${b};${c};${c};${a}`;
 
-  let keyframes = '';
-  const bars = METRICS.map((m, i) => {
-    const x = firstX + i * (barWidth + gap);
-    const [a, b, c] = days.map((d) => scale(d.counts[m.key]));
-    // the number rides on top of its bar
-    const [ya, yb, yc] = [a, b, c].map((v) => (-v * barMaxHeight - 10).toFixed(1));
-    keyframes += `
-    @keyframes bar${i} { 0%, 26.7% { transform: scaleY(${a}); } 33.3%, 60% { transform: scaleY(${b}); } 66.7%, 93.3% { transform: scaleY(${c}); } 100% { transform: scaleY(${a}); } }
-    @keyframes val${i} { 0%, 26.7% { transform: translateY(${ya}px); } 33.3%, 60% { transform: translateY(${yb}px); } 66.7%, 93.3% { transform: translateY(${yc}px); } 100% { transform: translateY(${ya}px); } }`;
-    const values = `<g class="ride" style="animation-name:val${i}">` + days.map((d, k) =>
-      `<text class="value show${k}" x="${x + barWidth / 2}" y="${chartBottom}" text-anchor="middle">${d.counts[m.key]}</text>`).join('') + '</g>';
-    return `
-    <rect class="bar" style="animation-name:bar${i}" x="${x}" y="${chartBottom - barMaxHeight}" width="${barWidth}" height="${barMaxHeight}" rx="8" fill="url(#grad)"/>
-    ${values}
-    <text class="label" x="${x + barWidth / 2}" y="${chartBottom + 26}" text-anchor="middle">${m.label}</text>`;
-  }).join('');
+  // corner points of the shape for each day. Square-root scale so small numbers stay
+  // visible next to a big one; a small minimum so 0 still shows a dot.
+  const pts = days.map((d) => METRICS.map((m, i) => {
+    const f = Math.max(0.07, Math.sqrt(d.counts[m.key] / max));
+    return [cx + dirs[i][0] * R * f, cy + dirs[i][1] * R * f];
+  }));
+  const shape = loop(pts.map((p) => p.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')));
+  const corners = METRICS.map((m, i) =>
+    `<circle r="4.5" class="vtx"><animate attributeName="cx" values="${loop(pts.map((p) => p[i][0].toFixed(1)))}" ${SMIL}/><animate attributeName="cy" values="${loop(pts.map((p) => p[i][1].toFixed(1)))}" ${SMIL}/></circle>`).join('');
 
-  const grid = Array.from({ length: 17 }, (_, i) =>
-    `<line x1="${50 + i * 47}" y1="60" x2="${50 + i * 47}" y2="${chartBottom}" class="grid"/>`).join('');
+  const rings = [0.25, 0.5, 0.75, 1].map((f) =>
+    `<path d="M${cx} ${cy - R * f}L${cx + R * f} ${cy}L${cx} ${cy + R * f}L${cx - R * f} ${cy}Z" class="ring"/>`).join('');
+  const axes = dirs.map(([dx, dy]) => `<line x1="${cx}" y1="${cy}" x2="${cx + dx * (R + 8)}" y2="${cy + dy * (R + 8)}" class="axis"/>`).join('');
+  const axisLabels = [[cx, cy - R - 16, 'middle'], [cx + R + 14, cy + 4, 'start'], [cx, cy + R + 24, 'middle'], [cx - R - 14, cy + 4, 'end']]
+    .map(([x, y, a], i) => `<text class="ax" x="${x}" y="${y}" text-anchor="${a}">${METRICS[i].code}</text>`).join('');
+  const bx = (cx + (R + 8) * Math.sin(Math.PI / 4)).toFixed(1), by = (cy - (R + 8) * Math.cos(Math.PI / 4)).toFixed(1);
+
+  const rows = METRICS.map((m, i) => {
+    const y = 108 + i * 44;
+    const nums = days.map((d, k) =>
+      `<text class="num show${k}" x="805" y="${y}" text-anchor="end">${String(d.counts[m.key]).padStart(2, '0')}</text>`).join('');
+    return `<text class="code" x="440" y="${y}">${m.code}</text><text class="lbl" x="490" y="${y}">${m.label.toUpperCase()}</text>
+  <line x1="${490 + m.label.length * 9.9 + 10}" y1="${y - 5}" x2="770" y2="${y - 5}" class="lead"/>${nums}`;
+  }).join('\n  ');
   const dayLabels = days.map((d, k) =>
-    `<text class="day show${k}" x="810" y="44" text-anchor="end">${names[k]} <tspan class="date">· ${d.label}</tspan></text>`).join('');
+    `<text class="day show${k}" x="810" y="48" text-anchor="end">${names[k]} <tspan class="dim">// ${d.label.toUpperCase()}</tspan></text>`).join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="850" height="300" viewBox="0 0 850 300" role="img" aria-label="My GitHub activity over the last 3 days">
   <defs>
-    <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#6cc4ff"/>
-      <stop offset="1" stop-color="#2d84e0"/>
-    </linearGradient>
+    <linearGradient id="wedge" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="${t.accent}" stop-opacity="0.45"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="radar"><circle cx="${cx}" cy="${cy}" r="${R + 8}"/></clipPath>
   </defs>
   <style>
-    text { font-family: 'Segoe UI', Arial, sans-serif; }
-    .title { font-size: 20px; font-weight: 800; fill: ${t.title}; letter-spacing: 2px; }
-    .day { font-size: 16px; font-weight: 700; fill: ${t.day}; }
-    .date { font-weight: 400; fill: ${t.muted}; }
-    .label { font-size: 15px; fill: ${t.muted}; }
-    .value { font-size: 18px; font-weight: 800; fill: ${t.value}; }
-    .grid { stroke: ${t.grid}; stroke-opacity: ${t.gridOpacity}; }
-    .bar { transform-box: fill-box; transform-origin: 50% 100%; animation-duration: 15s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
-    .ride { animation-duration: 15s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+    text { font-family: ${MONO}; }
+    .title { font-size: 16px; font-weight: 700; fill: ${t.title}; letter-spacing: 3px; }
+    .day { font-size: 14px; font-weight: 700; fill: ${t.accent}; letter-spacing: 2px; }
+    .dim { fill: ${t.muted}; font-weight: 400; }
+    .ring { fill: none; stroke: ${t.line}; stroke-opacity: 0.18; }
+    .axis { stroke: ${t.line}; stroke-opacity: 0.25; stroke-dasharray: 3 4; }
+    .ax { font-size: 11px; fill: ${t.muted}; letter-spacing: 1px; }
+    .shape { fill: ${t.accent}; fill-opacity: 0.22; stroke: ${t.accent}; stroke-width: 2.5; stroke-linejoin: round; }
+    .vtx { fill: ${t.value}; stroke: ${t.accent}; stroke-width: 2; }
+    .outer { fill: none; stroke: ${t.accent}; stroke-opacity: 0.35; }
+    .beam { transform-origin: ${cx}px ${cy}px; animation: spin 4s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .code { font-size: 12px; fill: ${t.accent}; font-weight: 700; letter-spacing: 1px; }
+    .lbl { font-size: 14px; fill: ${t.title}; letter-spacing: 1.5px; }
+    .lead { stroke: ${t.line}; stroke-opacity: 0.25; stroke-dasharray: 1 5; }
+    .num { font-size: 22px; font-weight: 700; fill: ${t.value}; }
     .show0 { animation: show0 15s infinite; }
     .show1 { animation: show1 15s infinite; }
     .show2 { animation: show2 15s infinite; }
     @keyframes show0 { 0%, 27% { opacity: 1; } 31%, 96% { opacity: 0; } 100% { opacity: 1; } }
     @keyframes show1 { 0%, 29% { opacity: 0; } 33%, 60% { opacity: 1; } 64%, 100% { opacity: 0; } }
-    @keyframes show2 { 0%, 62% { opacity: 0; } 66%, 93% { opacity: 1; } 97%, 100% { opacity: 0; } }${keyframes}
-    @media (prefers-reduced-motion: reduce) { .bar, .ride, .show0, .show1, .show2 { animation: none; } .show0, .show1 { opacity: 0; } }
+    @keyframes show2 { 0%, 62% { opacity: 0; } 66%, 93% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .beam, .show0, .show1, .show2 { animation: none; } .show0, .show1 { opacity: 0; } }
   </style>
-  <rect x="10" y="10" width="830" height="280" rx="24" fill="${t.panel}"/>
-  ${grid}
-  <line x1="40" y1="${chartBottom}" x2="810" y2="${chartBottom}" stroke="${t.grid}" stroke-opacity="${t.axisOpacity}"/>
-  <text class="title" x="40" y="44">ACTIVITY</text>
+  <rect x="10" y="10" width="830" height="280" rx="18" fill="${t.panel}"/>
+  <text class="title" x="40" y="48">◉ ACTIVITY.RADAR</text>
   ${dayLabels}
-  ${bars}
+  <circle cx="${cx}" cy="${cy}" r="${R + 8}" class="outer"/>
+  ${rings}${axes}${axisLabels}
+  <g clip-path="url(#radar)"><g class="beam"><path d="M${cx} ${cy}L${cx} ${cy - R - 8}A${R + 8} ${R + 8} 0 0 1 ${bx} ${by}Z" fill="url(#wedge)"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - R - 8}" stroke="${t.accent}" stroke-width="2"/></g></g>
+  <polygon class="shape" filter="url(#glow)"><animate attributeName="points" values="${shape}" ${SMIL}/></polygon>
+  ${corners}
+  <line x1="420" y1="70" x2="420" y2="262" stroke="${t.line}" stroke-opacity="0.15"/>
+  ${rows}
 </svg>
 `;
 }
