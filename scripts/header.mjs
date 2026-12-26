@@ -6,8 +6,10 @@ import { writeFileSync } from 'node:fs';
 const NAME = 'CED BENTUZAL';
 const LINE = 'CS student  //  AI automation · AI integration · Full-stack';
 const BUILDING = [
-  { name: 'Bantay Dalan', tag: 'team · AI integration', stack: ['FastAPI', 'LLM', 'React', 'PostGIS'] },
-  { name: 'Beacon', tag: 'solo · mobile app', stack: ['Flutter', 'flutter_map', 'Gemini'] },
+  { name: 'Bantay Dalan', tag: 'team · AI integration', stack: ['FastAPI', 'LLM', 'React', 'PostGIS'],
+    desc: 'Map of road accidents in Cagayan de Oro. AI reads Bisaya/Taglish reports.' },
+  { name: 'Beacon', tag: 'solo · mobile app', stack: ['Flutter', 'flutter_map', 'Gemini'],
+    desc: 'Find local events near you on a map. Search in plain sentences with AI.' },
 ];
 const INTERESTS = ['AI automation', 'AI agents & tools', 'RAG & smart search', 'Full-stack apps'];
 const LEARNING = ['Python', 'FastAPI', 'LLM APIs', 'RAG', 'pgvector', 'React', 'Node.js', 'PostgreSQL', 'Flutter'];
@@ -21,7 +23,7 @@ const MONO = "'JetBrains Mono','Cascadia Code',Consolas,'Courier New',monospace"
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 function buildSvg(t) {
-  const W = 850, H = 352;
+  const W = 850, H = 400;
   const lines = [];
   let y = 72;
   const prompt = `<tspan class="pr">ced@github</tspan><tspan class="pm">:~$</tspan> `;
@@ -31,9 +33,10 @@ function buildSvg(t) {
   cmd('whoami');
   out(`<tspan class="big">${NAME}</tspan>  <tspan class="mu">${esc(LINE)}</tspan>`, 32);
   cmd('ls ./now-building');
-  BUILDING.forEach((p, i) => out(
-    `<tspan class="ok">●</tspan> <tspan class="pn">${esc(p.name.padEnd(14))}</tspan><tspan class="mu">${esc(p.tag.padEnd(24))}</tspan><tspan class="tx">${esc(p.stack.join(' · '))}</tspan>`,
-    i === BUILDING.length - 1 ? 32 : 22));
+  BUILDING.forEach((p, i) => {
+    out(`<tspan class="ok">●</tspan> <tspan class="pn">${esc(p.name.padEnd(14))}</tspan><tspan class="mu">${esc(p.tag.padEnd(24))}</tspan><tspan class="tx">${esc(p.stack.join(' · '))}</tspan>`, 20);
+    out(`<tspan class="mu">  └ </tspan><tspan class="ds">${esc(p.desc)}</tspan>`, i === BUILDING.length - 1 ? 32 : 26);
+  });
   cmd('cat interests.txt');
   out(`<tspan class="tx">${INTERESTS.map(esc).join('  <tspan class="mu">/</tspan>  ')}</tspan>`, 32);
   cmd('echo $LEARNING');
@@ -60,6 +63,7 @@ function buildSvg(t) {
     .big { fill: ${t.title}; font-weight: 800; font-size: 20px; letter-spacing: 4px; }
     .mu { fill: ${t.muted}; } .tx { fill: ${t.text}; } .ac { fill: ${t.accent}; } .ok { fill: ${t.ok}; }
     .pn { fill: ${t.title}; font-weight: 700; }
+    .ds { fill: ${t.title}; }
     .cur { fill: ${t.accent}; opacity: 0; animation: show 0s ${cursorAt}s forwards, blink 1s steps(1) ${cursorAt}s infinite; }
     @keyframes show { to { opacity: 1; } }
     @keyframes blink { 50% { opacity: 0; } }

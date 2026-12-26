@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="850" height="352" viewBox="0 0 850 352" role="img" aria-label="Ced Bentuzal. CS student: AI automation, AI integration, full-stack. Now building Bantay Dalan and Beacon. Interests: AI automation, AI agents &amp; tools, RAG &amp; smart search, Full-stack apps. Learning: Python, FastAPI, LLM APIs, RAG, pgvector, React, Node.js, PostgreSQL, Flutter.">
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="400" viewBox="0 0 850 400" role="img" aria-label="Ced Bentuzal. CS student: AI automation, AI integration, full-stack. Now building Bantay Dalan and Beacon. Interests: AI automation, AI agents &amp; tools, RAG &amp; smart search, Full-stack apps. Learning: Python, FastAPI, LLM APIs, RAG, pgvector, React, Node.js, PostgreSQL, Flutter.">
   <defs>
-    <clipPath id="win"><rect x="10" y="10" width="830" height="332" rx="14"/></clipPath>
+    <clipPath id="win"><rect x="10" y="10" width="830" height="380" rx="14"/></clipPath>
     <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#9fd4ff" fill-opacity="0.04"/></pattern>
   </defs>
   <style>
@@ -11,29 +11,32 @@
     .big { fill: #d4ecff; font-weight: 800; font-size: 20px; letter-spacing: 4px; }
     .mu { fill: #7f99b3; } .tx { fill: #b9cde0; } .ac { fill: #3fb6ff; } .ok { fill: #5fe3a1; }
     .pn { fill: #d4ecff; font-weight: 700; }
-    .cur { fill: #3fb6ff; opacity: 0; animation: show 0s 3.70s forwards, blink 1s steps(1) 3.70s infinite; }
+    .ds { fill: #d4ecff; }
+    .cur { fill: #3fb6ff; opacity: 0; animation: show 0s 4.40s forwards, blink 1s steps(1) 4.40s infinite; }
     @keyframes show { to { opacity: 1; } }
     @keyframes blink { 50% { opacity: 0; } }
     .tt { font-size: 12px; fill: #7f99b3; letter-spacing: 1px; }
     @media (prefers-reduced-motion: reduce) { .ln, .cur { animation: none; opacity: 1; } }
   </style>
   <g clip-path="url(#win)">
-    <rect x="10" y="10" width="830" height="332" fill="#060f1a"/>
+    <rect x="10" y="10" width="830" height="380" fill="#060f1a"/>
     <rect x="10" y="10" width="830" height="34" fill="#0c1c2e"/>
-    <rect x="10" y="10" width="830" height="332" fill="url(#scan)"/>
+    <rect x="10" y="10" width="830" height="380" fill="url(#scan)"/>
   </g>
-  <rect x="10.5" y="10.5" width="829" height="331" rx="14" fill="none" stroke="#3fb6ff" stroke-opacity="0.3"/>
+  <rect x="10.5" y="10.5" width="829" height="379" rx="14" fill="none" stroke="#3fb6ff" stroke-opacity="0.3"/>
   <circle cx="34" cy="27" r="5.5" fill="#ff5f57"/><circle cx="52" cy="27" r="5.5" fill="#febc2e"/><circle cx="70" cy="27" r="5.5" fill="#28c840"/>
   <text class="tt" x="425" y="31" text-anchor="middle">ced@github — ~/profile</text>
   <text class="ln" xml:space="preserve" x="40" y="72" style="animation-delay:0.00s"><tspan class="pr">ced@github</tspan><tspan class="pm">:~$</tspan> <tspan class="cm">whoami</tspan></text>
   <text class="ln" xml:space="preserve" x="40" y="96" style="animation-delay:0.35s"><tspan class="big">CED BENTUZAL</tspan>  <tspan class="mu">CS student  //  AI automation · AI integration · Full-stack</tspan></text>
   <text class="ln" xml:space="preserve" x="40" y="128" style="animation-delay:0.70s"><tspan class="pr">ced@github</tspan><tspan class="pm">:~$</tspan> <tspan class="cm">ls ./now-building</tspan></text>
   <text class="ln" xml:space="preserve" x="40" y="152" style="animation-delay:1.05s"><tspan class="ok">●</tspan> <tspan class="pn">Bantay Dalan  </tspan><tspan class="mu">team · AI integration   </tspan><tspan class="tx">FastAPI · LLM · React · PostGIS</tspan></text>
-  <text class="ln" xml:space="preserve" x="40" y="174" style="animation-delay:1.40s"><tspan class="ok">●</tspan> <tspan class="pn">Beacon        </tspan><tspan class="mu">solo · mobile app       </tspan><tspan class="tx">Flutter · flutter_map · Gemini</tspan></text>
-  <text class="ln" xml:space="preserve" x="40" y="206" style="animation-delay:1.75s"><tspan class="pr">ced@github</tspan><tspan class="pm">:~$</tspan> <tspan class="cm">cat interests.txt</tspan></text>
-  <text class="ln" xml:space="preserve" x="40" y="230" style="animation-delay:2.10s"><tspan class="tx">AI automation  <tspan class="mu">/</tspan>  AI agents &amp; tools  <tspan class="mu">/</tspan>  RAG &amp; smart search  <tspan class="mu">/</tspan>  Full-stack apps</tspan></text>
-  <text class="ln" xml:space="preserve" x="40" y="262" style="animation-delay:2.45s"><tspan class="pr">ced@github</tspan><tspan class="pm">:~$</tspan> <tspan class="cm">echo $LEARNING</tspan></text>
-  <text class="ln" xml:space="preserve" x="40" y="286" style="animation-delay:2.80s"><tspan class="ac">[Python] [FastAPI] [LLM APIs] [RAG] [pgvector] [React] [Node.js] [PostgreSQL] [Flutter]</tspan></text>
-  <text class="ln" xml:space="preserve" x="40" y="310" style="animation-delay:3.15s"><tspan class="pr">ced@github</tspan><tspan class="pm">:~$</tspan> </text>
-  <rect class="cur" x="162.25" y="297" width="9" height="17"/>
+  <text class="ln" xml:space="preserve" x="40" y="172" style="animation-delay:1.40s"><tspan class="mu">  └ </tspan><tspan class="ds">Map of road accidents in Cagayan de Oro. AI reads Bisaya/Taglish reports.</tspan></text>
+  <text class="ln" xml:space="preserve" x="40" y="198" style="animation-delay:1.75s"><tspan class="ok">●</tspan> <tspan class="pn">Beacon        </tspan><tspan class="mu">solo · mobile app       </tspan><tspan class="tx">Flutter · flutter_map · Gemini</tspan></text>
+  <text class="ln" xml:space="preserve" x="40" y="218" style="animation-delay:2.10s"><tspan class="mu">  └ </tspan><tspan class="ds">Find local events near you on a map. Search in plain sentences with AI.</tspan></text>
+  <text class="ln" xml:space="preserve" x="40" y="250" style="animation-delay:2.45s"><tspan class="pr">ced@github</tspan><tspan class="pm">:~$</tspan> <tspan class="cm">cat interests.txt</tspan></text>
+  <text class="ln" xml:space="preserve" x="40" y="274" style="animation-delay:2.80s"><tspan class="tx">AI automation  <tspan class="mu">/</tspan>  AI agents &amp; tools  <tspan class="mu">/</tspan>  RAG &amp; smart search  <tspan class="mu">/</tspan>  Full-stack apps</tspan></text>
+  <text class="ln" xml:space="preserve" x="40" y="306" style="animation-delay:3.15s"><tspan class="pr">ced@github</tspan><tspan class="pm">:~$</tspan> <tspan class="cm">echo $LEARNING</tspan></text>
+  <text class="ln" xml:space="preserve" x="40" y="330" style="animation-delay:3.50s"><tspan class="ac">[Python] [FastAPI] [LLM APIs] [RAG] [pgvector] [React] [Node.js] [PostgreSQL] [Flutter]</tspan></text>
+  <text class="ln" xml:space="preserve" x="40" y="354" style="animation-delay:3.85s"><tspan class="pr">ced@github</tspan><tspan class="pm">:~$</tspan> </text>
+  <rect class="cur" x="162.25" y="341" width="9" height="17"/>
 </svg>
